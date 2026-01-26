@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nabiel Alfallah Herdiana - Statistics Undergraduate, Data Analyst, and Creative Production specialist.">
+    <title>Nabiel Alfallah Herdiana | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Fallback to Product Sans/Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Devicon for programming language logos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">Nabiel<span>.</span></a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="#about" class="nav-link">Introduction</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#publications" class="nav-link">Publications</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero hero-centered">
+        <!-- Particle Canvas Background -->
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-glow hero-glow-top"></div>
+        <div class="hero-glow hero-glow-bottom"></div>
+        <div class="hero-container">
+            <div class="hero-content" data-animate="fade-up">
+                <p class="hero-label">Portfolio</p>
+                <p class="hero-intro" id="typewriter-intro"></p>
+                <h1 class="hero-name">
+                    <span class="name-line italic">Nabiel</span>
+                    <span class="name-line">Alfallah Herdiana</span>
+                </h1>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">Data Analyst | Business Operations | Marketing Insights</p>
+                <p class="hero-tagline">Transforming data into actionable insights that drive business growth and
+                    strategic decision-making.</p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary btn-pill">View Projects</a>
+                    <a href="#contact" class="btn btn-outline btn-pill">Get in Touch</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10+</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+
+                    <div class="stat-item">
+                        <span class="stat-number">19+</span>
+                        <span class="stat-label">Tools Mastered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Introduction Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Introduction</h2>
+            </div>
+            <div class="about-grid about-grid-with-photo">
+                <div class="about-content" data-animate="fade-right">
+                    <p class="about-lead">I am a Statistics undergraduate with a strong interest in transforming data
+                        into clear, meaningful, and actionable insights.</p>
+                    <p>My academic background has equipped me with solid foundations in statistical analysis, data
+                        modeling, and quantitative reasoning, while my hands-on experiences have strengthened my ability
+                        to communicate insights through effective visualizations and storytelling.</p>
+                    <p>I enjoy working at the intersection of <em>data, design, and decision-making</em>, where
+                        analytical rigor meets clarity, creativity, and impact.</p>
+                    <div class="education-card">
+                        <span class="edu-label">Education</span>
+                        <h3>Universitas Padjadjaran</h3>
+                        <p class="edu-degree">Bachelor's Degree in Statistics</p>
+                        <p class="edu-year">2023 – Present</p>
+                        <div class="edu-gpa">
+                            <span class="gpa-number stat-number">3.79</span>
+                            <span class="gpa-label">/ 4.00 GPA</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-photo" data-animate="fade-left">
+                    <div class="image-frame">
+                        <img src="foto-nabiel.png" alt="Nabiel Alfallah Herdiana">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills dark-section">
+        <div class="container">
+            <div class="section-header light" data-animate="fade-up">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Skills & Tools</h2>
+            </div>
+
+            <!-- Data & Analytics -->
+            <div class="skill-category-section" data-animate="fade-up" data-delay="100">
+                <h3 class="category-title"><i class="fas fa-chart-line"></i> Data & Analytics</h3>
+                <div class="tools-grid">
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/python--v1.png" alt="Python"
+                            style="width:2.5rem;height:2.5rem;"><span>Python</span></div>
+                    <div class="tool-item"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R"
+                            style="width:2.5rem;height:2.5rem;"><span>R</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/mysql-logo.png" alt="MySQL"
+                            style="width:2.5rem;height:2.5rem;"><span>MySQL</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/tensorflow.png" alt="TensorFlow"
+                            style="width:2.5rem;height:2.5rem;"><span>TensorFlow</span></div>
+                    <div class="tool-item"><img
+                            src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/power-bi-icon.png"
+                            alt="Power BI" style="width:2.5rem;height:2.5rem;"><span>Power BI</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/tableau-software.png" alt="Tableau"
+                            style="width:2.5rem;height:2.5rem;"><span>Tableau</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/microsoft-excel-2019--v1.png"
+                            alt="Excel" style="width:2.5rem;height:2.5rem;"><span>Excel</span></div>
+                    <div class="tool-item"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spss/spss-original.svg"
+                            alt="SPSS" style="width:2.5rem;height:2.5rem;"><span>SPSS</span></div>
+                    <div class="tool-item"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/minitab/minitab-original.svg"
+                            alt="Minitab" style="width:2.5rem;height:2.5rem;"><span>Minitab</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/google-sheets.png"
+                            alt="Google Sheets" style="width:2.5rem;height:2.5rem;"><span>Google Sheets</span></div>
+                    <div class="tool-item"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mariadb/mariadb-original.svg"
+                            alt="MariaDB" style="width:2.5rem;height:2.5rem;"><span>MariaDB</span></div>
+                    <div class="tool-item"><img src="https://www.phpmyadmin.net/static/images/logo-og.png"
+                            alt="phpMyAdmin" style="width:2.5rem;height:2.5rem;"><span>phpMyAdmin</span></div>
+                </div>
+            </div>
+
+            <!-- Web Development -->
+            <div class="skill-category-section" data-animate="fade-up" data-delay="200">
+                <h3 class="category-title"><i class="fas fa-code"></i> Web Development</h3>
+                <div class="tools-grid">
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/html-5--v1.png" alt="HTML5"
+                            style="width:2.5rem;height:2.5rem;"><span>HTML5</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/css3.png" alt="CSS3"
+                            style="width:2.5rem;height:2.5rem;"><span>CSS3</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/javascript--v1.png"
+                            alt="JavaScript" style="width:2.5rem;height:2.5rem;"><span>JavaScript</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/officel/96/php-logo.png" alt="PHP"
+                            style="width:2.5rem;height:2.5rem;"><span>PHP</span></div>
+                    <div class="tool-item"><img src="https://streamlit.io/images/brand/streamlit-mark-color.svg"
+                            alt="Streamlit" style="width:2.5rem;height:2.5rem;"><span>Streamlit</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/cloudflare.png" alt="Cloudflare"
+                            style="width:2.5rem;height:2.5rem;"><span>Cloudflare</span></div>
+                </div>
+            </div>
+
+            <!-- Design & Media -->
+            <div class="skill-category-section" data-animate="fade-up" data-delay="300">
+                <h3 class="category-title"><i class="fas fa-palette"></i> Design & Media</h3>
+                <div class="tools-grid">
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/figma--v1.png" alt="Figma"
+                            style="width:2.5rem;height:2.5rem;"><span>Figma</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/canva.png" alt="Canva"
+                            style="width:2.5rem;height:2.5rem;"><span>Canva</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/adobe-photoshop--v1.png"
+                            alt="Photoshop" style="width:2.5rem;height:2.5rem;"><span>Photoshop</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/adobe-after-effects--v1.png"
+                            alt="After Effects" style="width:2.5rem;height:2.5rem;"><span>After Effects</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/adobe-premiere-pro--v1.png"
+                            alt="Premiere Pro" style="width:2.5rem;height:2.5rem;"><span>Premiere Pro</span></div>
+                    <div class="tool-item"><img src="flstudio-logo.png" alt="FL Studio"
+                            style="width:2.5rem;height:2.5rem;"><span>FL Studio</span></div>
+                    <div class="tool-item"><img
+                            src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/capcut-icon.png"
+                            alt="CapCut" style="width:2.5rem;height:2.5rem;"><span>CapCut</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/microsoft-word-2019.png" alt="Word"
+                            style="width:2.5rem;height:2.5rem;"><span>Word</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/google-docs.png" alt="Google Docs"
+                            style="width:2.5rem;height:2.5rem;"><span>Google Docs</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/microsoft-powerpoint-2019.png"
+                            alt="PowerPoint" style="width:2.5rem;height:2.5rem;"><span>PowerPoint</span></div>
+                </div>
+            </div>
+
+            <!-- Other Tools -->
+            <div class="skill-category-section" data-animate="fade-up" data-delay="400">
+                <h3 class="category-title"><i class="fas fa-tools"></i> Other Tools</h3>
+                <div class="tools-grid">
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/git.png" alt="Git"
+                            style="width:2.5rem;height:2.5rem;"><span>Git</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/ios-glyphs/96/ffffff/github.png"
+                            alt="GitHub" style="width:2.5rem;height:2.5rem;"><span>GitHub</span></div>
+                    <div class="tool-item"><img src="https://img.icons8.com/color/96/visual-studio-code-2019.png"
+                            alt="VS Code" style="width:2.5rem;height:2.5rem;"><span>VS Code</span></div>
+                    <div class="tool-item"><img src="antigravity-logo.png" alt="Antigravity"
+                            style="width:2rem;height:2rem;"><span>Google Antigravity</span></div>
+                    <div class="tool-item"><img
+                            src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-colab-icon.png"
+                            alt="Google Colab" style="width:2.5rem;height:2.5rem;"><span>Google Colab</span></div>
+                    <div class="tool-item"><img
+                            src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original-wordmark.svg"
+                            alt="Jupyter" style="width:2.5rem;height:2.5rem;"><span>Jupyter</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section experience">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Experience</h2>
+            </div>
+
+            <!-- Professional Experience -->
+            <div class="experience-category" data-animate="fade-up" data-delay="50">
+                <h3 class="experience-category-title">Professional Experience</h3>
+            </div>
+
+            <div class="experience-grid">
+                <div class="experience-item" data-animate="fade-up" data-delay="100">
+                    <div class="exp-header">
+                        <h3>Founder & CEO</h3>
+                        <span class="exp-company">Nabiel Store</span>
+                        <span class="exp-date">Aug 2018 – Present</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Founded and managed an online digital top-up business, reaching <strong>IDR 100
+                                million</strong> in revenue within the first three years.</li>
+                        <li>Built strong customer trust across multiple platforms, achieving <strong>5.0/5.0</strong>
+                            rating on Itemku (390+ reviews) and <strong>4.9/5.0</strong> on Shopee (2,200+ reviews).
+                        </li>
+                        <li>Managed end-to-end operations including transactions, customer service, and digital
+                            engagement.</li>
+                        <li>Gained hands-on experience in digital operations, customer analytics, and platform-based
+                            business growth.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="150">
+                    <div class="exp-header">
+                        <h3>Laboratory Assistant — Econometrics</h3>
+                        <span class="exp-company">Universitas Padjadjaran</span>
+                        <span class="exp-date">Aug 2025 – Dec 2025</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Assisted <strong>67 undergraduate students</strong> in econometric modeling and statistical
+                            computation using R and Excel.</li>
+                        <li>Provided structured lab guidance and one-on-one consultations, resulting in approximately
+                            <strong>85% student satisfaction</strong>.
+                        </li>
+                        <li>Supported practical sessions on regression analysis, diagnostic testing, and result
+                            interpretation.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="200">
+                    <div class="exp-header">
+                        <h3>Data Visualization & Infographics Team</h3>
+                        <span class="exp-company">RSHS Satisfaction Surveys</span>
+                        <span class="exp-date">Jun 2024 – Aug 2025</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Analyzed large-scale survey data from hospital employees, patients, and communities to
+                            evaluate service satisfaction.</li>
+                        <li>Transformed complex datasets into executive dashboards, infographics, and visual reports for
+                            management review.</li>
+                        <li>Enabled stakeholders to identify operational improvement priorities through clear data
+                            storytelling.</li>
+                        <li>Achieved stakeholder satisfaction scores ranging from <strong>80%–85%</strong> across
+                            multiple survey batches.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="250">
+                    <div class="exp-header">
+                        <h3>Statistical Consultant</h3>
+                        <span class="exp-company">Badan Pusat Statistik (BPS)</span>
+                        <span class="exp-date">Apr 2024 – Jun 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Provided statistical consultation for academic researchers on data processing,
+                            methodological selection, and interpretation.</li>
+                        <li>Designed and delivered training materials to improve statistical literacy for non-technical
+                            audiences.</li>
+                        <li>Contributed to making official statistical concepts more accessible and actionable.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="300">
+                    <div class="exp-header">
+                        <h3>UI/UX Web Designer</h3>
+                        <span class="exp-company">Department of Statistics</span>
+                        <span class="exp-date">Oct 2024 – Dec 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Designed and refined the UI/UX of the Department of Statistics website to improve usability
+                            and information structure.</li>
+                        <li>Developed wireframes and design prototypes aligned with user needs and institutional
+                            branding.</li>
+                        <li>Achieved an estimated <strong>95% stakeholder satisfaction</strong> on final design
+                            deliverables.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Organizational Experience -->
+            <div class="experience-category" data-animate="fade-up" data-delay="350">
+                <h3 class="experience-category-title">Organizational Experience</h3>
+            </div>
+
+            <div class="experience-grid">
+                <div class="experience-item" data-animate="fade-up" data-delay="400">
+                    <div class="exp-header">
+                        <h3>Head of Publication, Design & Documentation</h3>
+                        <span class="exp-company">Statistics Day 2025</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Led a team of <strong>8 members</strong> and managed <strong>160+ creative assets</strong>,
+                            generating <strong>2.6 million</strong> social media impressions through data-driven content
+                            planning.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="450">
+                    <div class="exp-header">
+                        <h3>Media & Information</h3>
+                        <span class="exp-company">BEM Kema Unpad 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Produced visual content, documentation, and official company profiles to support
+                            institutional branding.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="500">
+                    <div class="exp-header">
+                        <h3>Operational Team</h3>
+                        <span class="exp-company">ASEAN Youth Initiative Conference (AYIC) 2024</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Managed livestream operations and technical execution using OBS.</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item" data-animate="fade-up" data-delay="550">
+                    <div class="exp-header">
+                        <h3>Education, Technology & Innovation Team</h3>
+                        <span class="exp-company">MIPA Mengabdi 2025</span>
+                    </div>
+                    <ul class="exp-details">
+                        <li>Delivered educational programs from early childhood to senior high school and collaborated
+                            directly with local communities.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects dark-section">
+        <div class="container">
+            <div class="section-header light" data-animate="fade-up">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Projects</h2>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card" data-animate="fade-up" data-delay="100">
+                    <div class="project-number">01</div>
+                    <h3>Database-Driven Website</h3>
+                    <p>Full-stack web application with a properly normalized relational database (up to 3NF). Features
+                        complete CRUD operations, ERD design, and efficient table relationships built from scratch.</p>
+                    <div class="project-tags">
+                        <span>SQL</span><span>PHP</span><span>MySQL</span><span>ERD</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://bit.ly/DatabaseNabiel" target="_blank" class="project-link">View Project →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="150">
+                    <div class="project-number">02</div>
+                    <h3>E-Commerce Sales Dashboard</h3>
+                    <p>Interactive analytics dashboard revealing monthly sales trends, order patterns, and revenue
+                        insights. Implemented RFM segmentation to identify VIP customers and churn risks for targeted
+                        marketing strategies.</p>
+                    <div class="project-tags">
+                        <span>Streamlit</span><span>RFM Analysis</span><span>Python</span><span>Pandas</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/nabielherdiana/E-commerce-Sales-Customer" target="_blank"
+                            class="project-link">View on GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="200">
+                    <div class="project-number">03</div>
+                    <h3>HIV Surveillance Dashboard</h3>
+                    <p>Comprehensive public health surveillance tool for West Java (2019–2023). Interactive maps, trend
+                        charts, and KPI cards to monitor HIV incidence rates, mortality, case fatality rates, and
+                        identify high-risk regions.</p>
+                    <div class="project-tags">
+                        <span>R Shiny</span><span>GIS</span><span>Public Health</span><span>Leaflet</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://rpubs.com/frhn_alkrm/1366700" target="_blank" class="project-link">View on
+                            RPubs →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="250">
+                    <div class="project-number">04</div>
+                    <h3>Pneumonia Dashboard DKI Jakarta</h3>
+                    <p>Epidemiology analytics platform tracking Pneumonia cases across DKI Jakarta (2017–2024).
+                        Spatio-temporal analysis with interactive visualizations to identify outbreak patterns and
+                        high-risk areas.</p>
+                    <div class="project-tags">
+                        <span>R Shiny</span><span>Epidemiology</span><span>Data Viz</span><span>ggplot2</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://rpubs.com/nabielherdiana/pneumonia-dki-jakarta" target="_blank"
+                            class="project-link">View on RPubs →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="300">
+                    <div class="project-number">05</div>
+                    <h3>Cat Breed Classification</h3>
+                    <p>Deep learning image classifier that identifies cat breeds using EfficientNetV2-S with transfer
+                        learning. End-to-end ML pipeline from data preprocessing to model deployment with high accuracy
+                        results.</p>
+                    <div class="project-tags">
+                        <span>Deep Learning</span><span>TensorFlow</span><span>Python</span><span>CNN</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/nabielherdiana/Cat-Breed-Detector-using-EfficientNetV2-S/"
+                            target="_blank" class="project-link">View on GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="350">
+                    <div class="project-number">06</div>
+                    <h3>SDG Data Mining Analysis</h3>
+                    <p>Machine learning analysis on global child mortality and immunization data (SDG 2023). Applied
+                        K-Means clustering, PCA dimensionality reduction, and SVM classification achieving 88% accuracy
+                        with geospatial insights.</p>
+                    <div class="project-tags">
+                        <span>Machine Learning</span><span>PCA</span><span>K-Means</span><span>SVM</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://colab.research.google.com/drive/1J9e3tmubdqMZwsveWJTmrbsewBr4FrWY?usp=sharing"
+                            target="_blank" class="project-link">Open in Colab →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="400">
+                    <div class="project-number">07</div>
+                    <h3>Infographics Design</h3>
+                    <p>Data storytelling through compelling visual design. Created infographic booklets for hospital
+                        surveys, transforming complex satisfaction metrics into digestible insights for stakeholders.
+                    </p>
+                    <div class="project-tags">
+                        <span>Infographics</span><span>Canva</span><span>Data Storytelling</span>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="450">
+                    <div class="project-number">08</div>
+                    <h3>UI/UX Website Redesign</h3>
+                    <p>Complete UI/UX overhaul of the Department of Statistics website. Designed wireframes, interactive
+                        prototypes, and a cohesive design system to improve user experience and visual consistency.</p>
+                    <div class="project-tags">
+                        <span>UI/UX</span><span>Figma</span><span>Prototyping</span><span>Design System</span>
+                    </div>
+                </article>
+                <article class="project-card" data-animate="fade-up" data-delay="500">
+                    <div class="project-number">09</div>
+                    <h3>VoiceScribe AI</h3>
+                    <p>Real-time voice transcription tool powered by Deepgram's Nova-3 model with automatic speaker
+                        diarization. Features stealth mode for interviews, supports Indonesian & English, and saves
+                        timestamped transcripts. Perfect for interview practice and meeting notes.</p>
+                    <div class="project-tags">
+                        <span>Python</span><span>Deepgram API</span><span>Speech-to-Text</span><span>AI</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/nabielherdiana/voicescribe-ai" target="_blank"
+                            class="project-link">View on GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="project-card" data-animate="fade-up" data-delay="550">
+                    <div class="project-number">10</div>
+                    <h3>MyChat — Chat Wrapped</h3>
+                    <p>Transform your WhatsApp chat exports into beautiful "Spotify Wrapped" style analytics. 100%
+                        client-side processing ensures complete privacy — your data never leaves your browser. Discover
+                        who texts the most, emoji patterns, and conversation insights.</p>
+                    <div class="project-tags">
+                        <span>JavaScript</span><span>Privacy-First</span><span>Data Viz</span><span>Analytics</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://mychat.nabielherdiana.my.id" target="_blank" class="project-link">Try Live Demo
+                            →</a>
+                        <a href="https://github.com/nabielherdiana/MyChat" target="_blank" class="project-link">View on
+                            GitHub →</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section id="publications" class="section publications">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-number">05</span>
+                <h2 class="section-title">Publications</h2>
+            </div>
+            <div class="publications-grid">
+                <div class="pub-category" data-animate="fade-up" data-delay="100">
+                    <h3 class="pub-category-title">Academic Publications</h3>
+                    <a href="https://lebesgue.lppmbinabangsa.id/index.php/home/article/view/1031" target="_blank"
+                        class="pub-item pub-link">
+                        <h4>Nonparametric Statistical Methods in Analyzing the Impact of COVID-19 on Poverty Levels in
+                            Indonesia</h4>
+                        <p class="pub-journal">Published in Jurnal Lebesgue →</p>
+                    </a>
+
+                </div>
+
+                <div class="pub-category" data-animate="fade-up" data-delay="200">
+                    <h3 class="pub-category-title">Music & Creative</h3>
+                    <a href="https://drive.google.com/drive/u/2/folders/14SeyjAZ8VvDTxDDNUN8r9e5mPDlJdnbh"
+                        target="_blank" class="pub-item pub-link">
+                        <h4>Rearrangement of Mars Himasta and Hymne Statistika</h4>
+                        <p class="pub-journal">Listen on Drive →</p>
+                    </a>
+                    <a href="https://tunelink.to/KejarMimpi" target="_blank" class="pub-item pub-link">
+                        <h4>Kejar Mimpi — Official Soundtrack for Statistics Day 2025</h4>
+                        <p class="pub-journal">Stream Now →</p>
+                    </a>
+                    <a href="https://tunelink.to/theartoflife" target="_blank" class="pub-item pub-link">
+                        <h4>The Art of Life</h4>
+                        <p class="pub-journal">Full Album →</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact dark-section">
+        <div class="container">
+            <div class="section-header light" data-animate="fade-up">
+                <span class="section-number">06</span>
+                <h2 class="section-title">Contact</h2>
+            </div>
+            <p class="contact-intro" data-animate="fade-up">Let's connect and create something amazing together.</p>
+            <div class="contact-grid" data-animate="fade-up" data-delay="200">
+                <a href="tel:+6282129644120" class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-value">0821-2964-4120</span>
+                    </div>
+                </a>
+                <a href="mailto:nabielah41@gmail.com" class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">nabielah41@gmail.com</span>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/nabielherdiana/" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">Nabiel Alfallah Herdiana</span>
+                    </div>
+                </a>
+                <a href="https://github.com/nabielherdiana" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-github"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">nabielherdiana</span>
+                    </div>
+                </a>
+                <a href="https://instagram.com/nabielherdiana" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">Instagram</span>
+                        <span class="contact-value">@nabielherdiana</span>
+                    </div>
+                </a>
+                <a href="https://wa.me/6282129644120" target="_blank" class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="contact-info">
+                        <span class="contact-label">WhatsApp</span>
+                        <span class="contact-value">Chat with me</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Nabiel Alfallah Herdiana. All rights reserved.</p>
+            <p class="visitor-stats"><i class="fas fa-eye"></i> <span id="visitor-count">0</span> views</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
