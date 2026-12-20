@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
     initHeaderScroll();
     initMobileNav();
     initActiveNav();
@@ -6,6 +7,31 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectFilters();
     initCopyEmail();
 });
+
+function initThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    if (!btn || !label) return;
+
+    const stored = localStorage.getItem('portfolio_theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = stored || (prefersDark ? 'dark' : 'light');
+
+    const applyTheme = (next) => {
+        document.documentElement.setAttribute('data-theme', next);
+        const isDark = next === 'dark';
+        btn.setAttribute('aria-pressed', String(isDark));
+        label.textContent = isDark ? 'Light' : 'Dark';
+    };
+
+    applyTheme(theme);
+
+    btn.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('portfolio_theme', theme);
+        applyTheme(theme);
+    });
+}
 
 function initHeaderScroll() {
     const header = document.getElementById('site-header');
@@ -24,17 +50,21 @@ function initMobileNav() {
     const menu = document.getElementById('nav-menu');
     if (!toggle || !menu) return;
 
+    const toggleText = toggle.querySelector('.nav-toggle-text');
+
     const closeMenu = () => {
-        toggle.classList.remove('active');
         menu.classList.remove('open');
         toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        if (toggleText) toggleText.textContent = 'Menu';
         document.body.style.overflow = '';
     };
 
     toggle.addEventListener('click', () => {
         const isOpen = menu.classList.toggle('open');
-        toggle.classList.toggle('active', isOpen);
         toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        if (toggleText) toggleText.textContent = isOpen ? 'Close' : 'Menu';
         document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
@@ -45,6 +75,7 @@ function initMobileNav() {
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && menu.classList.contains('open')) {
             closeMenu();
+            toggle.focus();
         }
     });
 }
@@ -105,37 +136,51 @@ function initExperienceTabs() {
 function initProjectFilters() {
     const buttons = document.querySelectorAll('[data-filter]');
     const cards = document.querySelectorAll('#projects-grid .project-card');
+    const status = document.getElementById('projects-status');
     if (buttons.length === 0 || cards.length === 0) return;
 
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
             const filter = btn.dataset.filter;
+            let visibleCount = 0;
 
-            buttons.forEach(b => b.classList.toggle('active', b === btn));
+            buttons.forEach(b => {
+                const isActive = b === btn;
+                b.classList.toggle('active', isActive);
+                b.setAttribute('aria-pressed', String(isActive));
+            });
 
             cards.forEach(card => {
                 const match = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('is-hidden', !match);
+                if (match) visibleCount += 1;
             });
+
+            if (status) {
+                status.textContent = `Showing ${visibleCount} project${visibleCount === 1 ? '' : 's'}.`;
+            }
         });
     });
 }
 
 function initCopyEmail() {
     const btn = document.getElementById('copy-email');
+    const status = document.getElementById('copy-status');
     if (!btn) return;
 
     btn.addEventListener('click', async () => {
         const email = btn.dataset.email || 'nabielah41@gmail.com';
         try {
             await navigator.clipboard.writeText(email);
-            btn.textContent = 'Copied!';
+            btn.textContent = 'Copied';
             btn.classList.add('copied');
+            if (status) status.textContent = `${email} copied to clipboard.`;
             setTimeout(() => {
                 btn.textContent = 'Copy email';
                 btn.classList.remove('copied');
             }, 2000);
         } catch {
+            if (status) status.textContent = `Copy unavailable; opening mail client for ${email}.`;
             window.location.href = `mailto:${email}`;
         }
     });
