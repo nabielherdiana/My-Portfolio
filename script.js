@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initHeaderScroll();
+    initScrollProgress();
+    initScrollReveal();
     initMobileNav();
     initActiveNav();
     initExperienceTabs();
@@ -43,6 +45,66 @@ function initHeaderScroll() {
 
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let ticking = false;
+
+    const update = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        bar.style.transform = `scaleX(${progress})`;
+        ticking = false;
+    };
+
+    update();
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }
+    }, { passive: true });
+}
+
+function initScrollReveal() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const targets = document.querySelectorAll(
+        '.section-head, .about-layout, .skills-block, .ledger-item, .project-card, .pub-entry, .cert-group, .contact-layout'
+    );
+    if (targets.length === 0) return;
+
+    document.documentElement.classList.add('js-motion');
+
+    // Stagger only sibling cards within the same parent grid or list, capped to stay crisp.
+    const parentCounts = new WeakMap();
+    targets.forEach((el) => {
+        el.setAttribute('data-reveal', '');
+        const parent = el.parentElement;
+        if (parent && (el.classList.contains('project-card') || el.classList.contains('cert-group'))) {
+            const idx = parentCounts.get(parent) || 0;
+            parentCounts.set(parent, idx + 1);
+            const delay = Math.min(idx % 3, 2) * 60;
+            if (delay > 0) el.style.setProperty('--reveal-delay', `${delay}ms`);
+        }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, {
+        rootMargin: '0px 0px -8% 0px',
+        threshold: 0.05
+    });
+
+    targets.forEach((el) => observer.observe(el));
 }
 
 function initMobileNav() {
@@ -128,6 +190,12 @@ function initExperienceTabs() {
                 const show = key === target;
                 panel.hidden = !show;
                 panel.classList.toggle('active', show);
+                if (show) {
+                    panel.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+                    panel.classList.remove('is-switching');
+                    void panel.offsetWidth;
+                    panel.classList.add('is-switching');
+                }
             });
         });
     });
@@ -153,7 +221,13 @@ function initProjectFilters() {
             cards.forEach(card => {
                 const match = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('is-hidden', !match);
-                if (match) visibleCount += 1;
+                if (match) {
+                    visibleCount += 1;
+                    card.classList.add('is-visible');
+                    card.classList.remove('is-entering');
+                    void card.offsetWidth;
+                    card.classList.add('is-entering');
+                }
             });
 
             if (status) {
