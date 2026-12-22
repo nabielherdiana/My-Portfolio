@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
+    initPortraitSkeleton();
     initHeaderScroll();
     initScrollProgress();
     initScrollReveal();
@@ -9,6 +10,28 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectFilters();
     initCopyEmail();
 });
+
+const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initPortraitSkeleton() {
+    const frame = document.querySelector('.portrait-frame');
+    const img = frame ? frame.querySelector('img') : null;
+    if (!frame || !img) return;
+
+    if (img.complete && img.naturalWidth > 0) return;
+
+    frame.classList.add('is-loading');
+    frame.setAttribute('aria-busy', 'true');
+
+    const finish = () => {
+        frame.classList.remove('is-loading');
+        frame.removeAttribute('aria-busy');
+    };
+
+    img.addEventListener('load', finish, { once: true });
+    img.addEventListener('error', finish, { once: true });
+}
 
 function initThemeToggle() {
     const btn = document.getElementById('theme-toggle');
@@ -49,8 +72,7 @@ function initHeaderScroll() {
 
 function initScrollProgress() {
     const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!bar || prefersReducedMotion()) return;
 
     let ticking = false;
 
@@ -71,7 +93,7 @@ function initScrollProgress() {
 }
 
 function initScrollReveal() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (prefersReducedMotion()) return;
 
     const targets = document.querySelectorAll(
         '.section-head, .about-layout, .skills-block, .ledger-item, .project-card, .pub-entry, .cert-group, .contact-layout'
@@ -166,6 +188,36 @@ function initActiveNav() {
     sections.forEach(section => observer.observe(section));
 }
 
+function createSkeletonCard() {
+    const card = document.createElement('div');
+    card.className = 'skeleton-card';
+    card.setAttribute('aria-hidden', 'true');
+    card.innerHTML = `
+        <span class="skeleton-line sm"></span>
+        <span class="skeleton-line title"></span>
+        <div class="skeleton-stack">
+            <span class="skeleton-line full"></span>
+            <span class="skeleton-line mid"></span>
+        </div>
+    `;
+    return card;
+}
+
+function createSkeletonRow() {
+    const row = document.createElement('li');
+    row.className = 'skeleton-row';
+    row.setAttribute('aria-hidden', 'true');
+    row.innerHTML = `
+        <span class="skeleton-line sm"></span>
+        <div class="skeleton-stack">
+            <span class="skeleton-line title"></span>
+            <span class="skeleton-line full"></span>
+            <span class="skeleton-line mid"></span>
+        </div>
+    `;
+    return row;
+}
+
 function initExperienceTabs() {
     const buttons = document.querySelectorAll('[data-exp-tab]');
     const panels = {
@@ -175,8 +227,11 @@ function initExperienceTabs() {
 
     if (buttons.length === 0) return;
 
+    let activeTimer = null;
+
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
+            if (btn.classList.contains('active')) return;
             const target = btn.dataset.expTab;
 
             buttons.forEach(b => {
@@ -185,17 +240,49 @@ function initExperienceTabs() {
                 b.setAttribute('aria-selected', String(isSelected));
             });
 
+            if (activeTimer) {
+                clearTimeout(activeTimer);
+                activeTimer = null;
+            }
+
             Object.entries(panels).forEach(([key, panel]) => {
                 if (!panel) return;
                 const show = key === target;
                 panel.hidden = !show;
                 panel.classList.toggle('active', show);
-                if (show) {
-                    panel.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('is-visible'));
+                panel.querySelectorAll('.skeleton-row').forEach(el => el.remove());
+
+                if (!show) return;
+
+                const ledger = panel.querySelector('.ledger');
+                const items = panel.querySelectorAll('.ledger-item');
+
+                if (prefersReducedMotion() || !ledger) {
+                    items.forEach(el => {
+                        el.hidden = false;
+                        el.classList.add('is-visible');
+                    });
+                    return;
+                }
+
+                panel.setAttribute('aria-busy', 'true');
+                items.forEach(el => { el.hidden = true; });
+
+                const skeletons = [createSkeletonRow(), createSkeletonRow(), createSkeletonRow()];
+                skeletons.forEach(s => ledger.appendChild(s));
+
+                activeTimer = setTimeout(() => {
+                    skeletons.forEach(s => s.remove());
+                    items.forEach(el => {
+                        el.hidden = false;
+                        el.classList.add('is-visible');
+                    });
+                    panel.removeAttribute('aria-busy');
                     panel.classList.remove('is-switching');
                     void panel.offsetWidth;
                     panel.classList.add('is-switching');
-                }
+                    activeTimer = null;
+                }, 200);
             });
         });
     });
@@ -203,14 +290,17 @@ function initExperienceTabs() {
 
 function initProjectFilters() {
     const buttons = document.querySelectorAll('[data-filter]');
+    const grid = document.getElementById('projects-grid');
     const cards = document.querySelectorAll('#projects-grid .project-card');
     const status = document.getElementById('projects-status');
-    if (buttons.length === 0 || cards.length === 0) return;
+    if (buttons.length === 0 || cards.length === 0 || !grid) return;
+
+    let filterTimer = null;
 
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
+            if (btn.classList.contains('active')) return;
             const filter = btn.dataset.filter;
-            let visibleCount = 0;
 
             buttons.forEach(b => {
                 const isActive = b === btn;
@@ -218,21 +308,53 @@ function initProjectFilters() {
                 b.setAttribute('aria-pressed', String(isActive));
             });
 
-            cards.forEach(card => {
-                const match = filter === 'all' || card.dataset.category === filter;
-                card.classList.toggle('is-hidden', !match);
-                if (match) {
-                    visibleCount += 1;
-                    card.classList.add('is-visible');
-                    card.classList.remove('is-entering');
-                    void card.offsetWidth;
-                    card.classList.add('is-entering');
-                }
-            });
-
-            if (status) {
-                status.textContent = `Showing ${visibleCount} project${visibleCount === 1 ? '' : 's'}.`;
+            if (filterTimer) {
+                clearTimeout(filterTimer);
+                filterTimer = null;
             }
+
+            grid.querySelectorAll('.skeleton-card').forEach(el => el.remove());
+
+            const matchingCards = Array.from(cards).filter(
+                card => filter === 'all' || card.dataset.category === filter
+            );
+
+            const revealMatches = () => {
+                cards.forEach(card => {
+                    const match = matchingCards.includes(card);
+                    card.classList.toggle('is-hidden', !match);
+                    if (match) {
+                        card.classList.add('is-visible');
+                        card.classList.remove('is-entering');
+                        void card.offsetWidth;
+                        card.classList.add('is-entering');
+                    }
+                });
+                grid.removeAttribute('aria-busy');
+                if (status) {
+                    status.textContent = `Showing ${matchingCards.length} project${matchingCards.length === 1 ? '' : 's'}.`;
+                }
+            };
+
+            if (prefersReducedMotion()) {
+                revealMatches();
+                return;
+            }
+
+            grid.setAttribute('aria-busy', 'true');
+            if (status) status.textContent = `Loading ${btn.textContent.trim()} projects...`;
+
+            cards.forEach(card => card.classList.add('is-hidden'));
+
+            const skeletonCount = Math.min(matchingCards.length, 3);
+            const skeletons = Array.from({ length: skeletonCount }, () => createSkeletonCard());
+            skeletons.forEach(s => grid.appendChild(s));
+
+            filterTimer = setTimeout(() => {
+                skeletons.forEach(s => s.remove());
+                revealMatches();
+                filterTimer = null;
+            }, 200);
         });
     });
 }
