@@ -3,11 +3,11 @@
 Source for [nabielherdiana.my.id](https://nabielherdiana.my.id). Plain HTML, CSS, and JavaScript with no build step.
 
 - `index.html`: all page content
-- `styles.css`: layout, light and dark themes
-- `script.js`: theme toggle, experience details, copy email
-- `assets/`: portrait, project figures, and the Archivo font
+- `styles.css`: layout and entrance motion
+- `script.js`: scroll motion, menu, copy email
+- `assets/`: photos, project figures, Poppins font, and the CV
 - `DESIGN.md`: design direction and the reason for each decision
 
-Chart values come from the data in the E-commerce-Sales-Customer and proyek-analisis-data-air-quality repositories.
+The sales and air quality values come from the E-commerce-Sales-Customer and proyek-analisis-data-air-quality repositories. The dry spell forecast comes from my undergraduate thesis.
 
 To preview, run `python -m http.server` in this folder and open the address it prints.
