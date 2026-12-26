@@ -9,7 +9,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 - **Large pictures, foldable sections.** Work with pictures opens large. Each role, project, and section can be minimized, so a recruiter in a hurry gets a plain list.
 - **Dark, one theme.** The deck is charcoal.
 - **Portrait on a light panel.** The owner's black blazer disappears on charcoal.
-- **Type, Poppins.** The deck's typeface. Headings start in bold italic and finish in regular. The name is all semi-bold, with only "Nabiel" in italic.
+- **Type, Poppins.** The deck's typeface. Headings start in bold italic and finish in regular. The name is all medium (500), with only "Nabiel" in italic.
 - **Zigzag lines and paired hairlines.** The deck's background and heading motifs.
 - **Picture frames share fixed shapes.** Square or two squares wide in Experience, square in the gallery, 16:10 in Projects.
 - **Pictures open in full.** The frames are crops, so a click shows the whole picture.

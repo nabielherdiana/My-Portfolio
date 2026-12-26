@@ -2,8 +2,9 @@
 @font-face { font-family: 'Poppins'; src: url('assets/poppins-300i.woff2') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('assets/poppins-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('assets/poppins-400i.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('assets/poppins-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Poppins'; src: url('assets/poppins-600i.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('assets/poppins-500i.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Poppins'; src: url('assets/poppins-700i.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 
 :root {
@@ -58,7 +59,7 @@ section { position: relative; isolation: isolate; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(260px, 29vw, 400px); align-items: center; align-content: space-evenly; gap: 28px clamp(28px, 5vw, 72px); min-height: min(calc(100svh - 56px), 860px); padding: 24px var(--edge) 0; }
-.hero h1 { font-weight: 600; font-size: clamp(3rem, 7.4vw, 6.9rem); line-height: 0.98; letter-spacing: -0.06em; margin-left: -0.03em; }
+.hero h1 { font-weight: 500; font-size: clamp(3rem, 7.4vw, 6.9rem); line-height: 0.98; letter-spacing: -0.06em; margin-left: -0.03em; }
 .hero h1 > span { display: inline-block; }
 .hero h1 .first { font-style: italic; }
 .hero-line { max-width: 36em; margin: 20px 0; font-size: 1.125rem; }
