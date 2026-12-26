@@ -1,42 +1,13 @@
-# Portfolio Website — Nabiel Alfallah Herdiana
+# Portfolio of Nabiel Alfallah Herdiana
 
-Personal portfolio website built with vanilla HTML, CSS, and JavaScript. This repository contains the source code for [nabielherdiana.my.id](https://nabielherdiana.my.id).
+Source for [nabielherdiana.my.id](https://nabielherdiana.my.id). Plain HTML, CSS, and JavaScript with no build step.
 
-## Overview
+- `index.html`: all page content
+- `styles.css`: layout, light and dark themes
+- `script.js`: theme toggle, experience details, copy email
+- `assets/`: portrait, project figures, and the Archivo font
+- `DESIGN.md`: design direction and the reason for each decision
 
-A modern, responsive portfolio showcasing my work as a Data Analyst and Statistics undergraduate. The website features smooth animations, particle effects, and a dark theme design.
+Chart values come from the data in the E-commerce-Sales-Customer and proyek-analisis-data-air-quality repositories.
 
-## Tech Stack
-
-- HTML5
-- CSS3 (custom properties, flexbox, grid)
-- Vanilla JavaScript
-- Font Awesome & Devicon for icons
-- Google Fonts (Poppins)
-
-## Structure
-
-```
-├── index.html      # Main page with all sections
-├── styles.css      # Styling and animations
-├── script.js       # Interactivity and effects
-└── assets          # Images and logos
-```
-
-## Sections
-
-- Hero with particle canvas background
-- Introduction & Education
-- Skills & Tools (categorized)
-- Professional & Organizational Experience
-- Project showcase
-- Publications
-- Contact information
-
-## Hosting
-
-Deployed on Cloudflare Pages with custom domain.
-
----
-
-© 2025 Nabiel Alfallah Herdiana
+To preview, run `python -m http.server` in this folder and open the address it prints.
