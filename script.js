@@ -211,20 +211,18 @@ const drawLines = (height) => {
             ? clamp((height * 0.85 - area.top) / area.height)
             : clamp((height - area.top) / Math.min(area.height, height * 0.7));
         svg.setAttribute('viewBox', `0 0 ${area.width} ${area.height}`);
-        // Phones get fewer lines with fewer corners, so text stays easy to read.
-        const narrow = area.width < 700;
-        const most = narrow ? 2 : paths.length;
+        // Below the first screen, phones get one line per section so text stays easy to read.
+        const most = area.width < 700 && s ? 1 : paths.length;
         paths.forEach(({ line, spark, points }, p) => {
             line.style.display = spark.style.display = p < most ? '' : 'none';
             if (p >= most) return;
-            const corners = narrow && points.length === 8 ? points.filter((_, i) => i % 7 === 0 || i % 3 === 2) : points;
-            const d = corners.map(([px, py], i) => {
+            const d = points.map(([px, py], i) => {
                 let x = (px / 1440) * area.width;
                 let y = (py / tall) * area.height;
                 if (!calm.matches) {
                     const turn = phase + i * 1.9 + p * 2.3 + s;
-                    x += Math.sin(turn) * 20;
-                    y += Math.cos(turn * 0.8) * 30;
+                    x += Math.sin(turn) * 14;
+                    y += Math.cos(turn * 0.8) * 20;
                     const dx = area.left + x - pointer.x;
                     const dy = area.top + y - pointer.y;
                     const gap = Math.hypot(dx, dy) || 1;

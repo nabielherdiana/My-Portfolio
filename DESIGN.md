@@ -24,7 +24,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 - Letters of headings enter in order: marks the start of each section.
 - Portrait tilts with the pointer: gives the first screen depth.
 - Tools band moves only while scrolling: shows the toolset in one glance.
-- Background zigzags draw themselves in every section, sway while scrolling, move away from the pointer, and carry short bright runs: give the page energy and lead the eye down. They fade to rest about two seconds after the last input, so nothing loops.
+- Background zigzags draw themselves in every section, sway while scrolling, move away from the pointer, and carry short bright runs: give the page energy and lead the eye down. They fade to rest about two seconds after the last input, so nothing loops. One or two lines per section, because more than that competes with the text.
 - Pictures unveil and drift in their frames: ties each one to its role.
 - Project cards stack: keeps one project in focus.
 - Gallery moves sideways: shows many pieces in one screen.
