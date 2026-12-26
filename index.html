@@ -11,10 +11,22 @@
 <link rel="preload" href="assets/poppins-700i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+(() => {
+    const root = document.documentElement;
+    root.classList.add('js');
+    let seen = false;
+    try { seen = sessionStorage.getItem('intro') === 'seen'; } catch {}
+    if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
+})();
+</script>
 </head>
 
 <body>
+<div class="intro" aria-hidden="true">
+<svg class="zigzag" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path pathLength="1" d="M-20 330 280 130 812 236 832 126 1460 232"/><path pathLength="1" d="M-20 470 940 628 1460 560"/><path pathLength="1" d="M-20 610 300 790 760 690 730 860 1460 700"/><path pathLength="1" d="M160 -20 40 210 520 90 600 -20"/></svg>
+<p><span>nabiel&rsquo;s</span> <b>portfolio</b></p>
+</div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -23,8 +35,8 @@
 <nav id="site-nav" aria-label="Main">
 <a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
-<a href="#design">Design</a>
 <a href="#skills">Skills</a>
+<a href="#papers">Papers</a>
 <a href="#contact">Contact</a>
 </nav>
 <a class="label" href="assets/CV-Nabiel-Alfallah-Herdiana.pdf" download>Download CV</a>
@@ -32,134 +44,120 @@
 
 <main id="main">
 <section class="hero" id="top">
-<svg class="zigzag" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-20 330 280 130 812 236 832 126 1460 232"/><path pathLength="1" d="M-20 470 940 628 1460 560"/><path pathLength="1" d="M-20 610 300 790 760 690 730 860 1460 700"/><path pathLength="1" d="M160 -20 40 210 520 90 600 -20"/></svg>
-<div class="hero-portrait"><img src="assets/portrait-mono.webp" alt="Portrait of Nabiel in a dark blazer with arms crossed" width="1100" height="1796" fetchpriority="high"></div>
+<svg class="zigzag" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-20 260 280 100 812 190 832 90 1460 190"/><path pathLength="1" d="M-20 380 940 500 1460 440"/><path pathLength="1" d="M-20 520 300 640 760 560 730 690 1460 580"/></svg>
 <div class="hero-copy">
-<h1 aria-label="Nabiel Alfallah Herdiana"><span><b>Nab</b>iel</span><span class="thin">Alfallah</span><span><b>Her</b>diana</span></h1>
-<p class="hero-line">Statistics undergraduate who analyzes data and designs how people read it. Looking for work in data analysis.</p>
+<h1 aria-label="Nabiel Alfallah Herdiana"><span><b>Nab</b>iel</span> <span class="thin">Alfallah</span> <span><b>Her</b>diana</span></h1>
+<p class="hero-line">I study Statistics at Universitas Padjadjaran. I clean and analyze data, then design the dashboards and reports that people use to read it. I am looking for work in data analysis.</p>
 <div class="hero-links">
 <a class="label" href="assets/CV-Nabiel-Alfallah-Herdiana.pdf" download>Download CV</a>
 <a href="https://www.linkedin.com/in/nabielherdiana/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/nabielherdiana" target="_blank" rel="noopener">GitHub</a>
 </div>
 </div>
-</section>
-
-<section class="about">
-<svg class="zigzag" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M1460 120 1090 60 1180 330 860 250 1000 560 1460 430"/><path pathLength="1" d="M-20 700 260 560 210 820 620 730 560 920"/></svg>
-<p id="statement">I have analyzed rainfall for BMKG, monitored 1,500 villages in an Astra program, and turned hospital surveys into an 80-page visual report. The numbers come first. Then I make them easy to read.</p>
-<dl class="facts reveal">
-<div><dt>Degree</dt><dd>Statistics, Universitas Padjadjaran. Thesis completed, graduating January 2027.</dd></div>
+<div class="hero-portrait"><img src="assets/portrait.webp" alt="Nabiel Alfallah Herdiana" width="900" height="1203" fetchpriority="high"></div>
+<dl class="facts">
+<div><dt>Degree</dt><dd>Bachelor of Statistics, expected January 2027. Thesis completed.</dd></div>
 <div><dt>GPA</dt><dd>3.83 of 4.00</dd></div>
-<div><dt>Based in</dt><dd>Jakarta and Bandung, Indonesia</dd></div>
+<div><dt>Recent internships</dt><dd>BMKG and PT Astra International Tbk</dd></div>
+<div><dt>Published</dt><dd>Two co-authored journal papers</dd></div>
+<div><dt>Based in</dt><dd>Jakarta and Bandung</dd></div>
 </dl>
 </section>
 
 <section class="block" id="experience">
 <h2 class="title" aria-label="Experience"><span><b>Exp</b>erience</span></h2>
-<article class="feature-role">
-<div class="media unveil "><img src="assets/bmkg-presenting.webp" alt="Nabiel presenting internship goals beside a large screen at BMKG" width="1600" height="900" loading="lazy"></div>
-<div class="role-text reveal">
-<h3>Climate Data Analyst Intern</h3>
-<p class="org">Indonesian Agency for Meteorology, Climatology, and Geophysics (BMKG)</p>
-<p class="when">Aug to Sep 2026</p>
-<ul class="points">
-<li>Analyzed historical and projected rainfall in West Java with NEX-GDDP-CMIP6 projections under two emission scenarios.</li>
-<li>Processed daily rainfall and sea surface temperature grids in Python and Google Earth Engine.</li>
-<li>Built dry-season and extreme-rainfall indicators, and checked daily Ni&ntilde;o3.4 and Dipole Mode Index values against reference indices.</li>
+<div class="rows">
+<details open>
+<summary><h4>Climate Data Analyst Intern</h4><span class="place">BMKG</span><span class="when">Aug to Sep 2026</span></summary>
+<div class="panel"><ul class="points">
+<li>Analyzed historical and projected rainfall in West Java with multi-model NEX-GDDP-CMIP6 projections under the SSP2-4.5 and SSP5-8.5 scenarios.</li>
+<li>Processed daily gridded rainfall, sea surface temperature, and climate indices in Python and Google Earth Engine.</li>
+<li>Built indicators for dry seasons and extreme rainfall, including wet days and rainfall thresholds.</li>
+<li>Derived daily Ni&ntilde;o3.4 and Dipole Mode Index values from NOAA OISST and checked them against reference indices.</li>
 </ul>
-</div>
-</article>
-<article class="feature-role">
-<div class="media unveil tall"><img src="assets/astra.webp" alt="Nabiel standing beside the Astra sign, wearing a staff lanyard" width="1100" height="1467" loading="lazy"></div>
-<div class="role-text reveal">
-<h3>Corporate Social Responsibility Intern</h3>
-<p class="org">PT Astra International Tbk</p>
-<p class="when">May to Jul 2026</p>
-<ul class="points">
-<li>Built Excel and PowerPoint dashboards to monitor more than 1,500 villages in the Desa Sejahtera Astra (DSA) program.</li>
-<li>Validated the DSA and assisted-school databases: duplicates, metadata, and regional codes.</li>
-<li>Coordinated data and documents with facilitators, local champions, and vendors, and supported the MASA Singapore exhibition.</li>
+<div class="shot"><img src="assets/bmkg-presenting.webp" alt="Nabiel presenting internship goals beside a large screen at BMKG" width="640" height="640" loading="lazy"><img src="assets/bmkg-gate.webp" alt="Nabiel in front of the BMKG sign" width="640" height="640" loading="lazy"></div></div>
+</details>
+<details open>
+<summary><h4>Corporate Social Responsibility Intern</h4><span class="place">PT Astra International Tbk</span><span class="when">May to Jul 2026</span></summary>
+<div class="panel"><ul class="points">
+<li>Built Excel and PowerPoint dashboards to monitor more than 1,500 villages in the Desa Sejahtera Astra (DSA) program by pillar, education, MSME, and region.</li>
+<li>Validated the DSA and assisted-school databases: metadata checks, duplicate correction, and regional validation.</li>
+<li>Collected program data, documentation, and invoices from facilitators, local champions, vendors, and internal teams.</li>
+<li>Supported SMK BISA, teacher bootcamp preparation, and product shipment for the MASA Singapore exhibition.</li>
 </ul>
-</div>
-</article>
-<article class="feature-role">
-<div class="media unveil pair"><img src="assets/rshs-public.webp" alt="Cover of the RSHS public satisfaction survey report, second semester 2025" width="900" height="1275" loading="lazy"><img src="assets/rshs-staff.webp" alt="Cover of the RSHS staff satisfaction survey report, first semester 2025" width="900" height="1275" loading="lazy"></div>
-<div class="role-text reveal">
-<h3>Data Visualization</h3>
-<p class="org">Dr. Hasan Sadikin General Hospital (RSHS) Bandung</p>
-<p class="when">Jun 2024 to Jan 2026</p>
-<ul class="points">
+<div class="shot"><img src="assets/astra.webp" alt="Nabiel standing beside the Astra sign, wearing a staff lanyard" width="640" height="640" loading="lazy"><img src="assets/astra-team.webp" alt="Nabiel with eight colleagues at a Desa Sejahtera Astra display" width="640" height="640" loading="lazy"></div></div>
+</details>
+<details>
+<summary><h4>Econometrics Laboratory Assistant</h4><span class="place">Department of Statistics, Unpad</span><span class="when">Aug to Dec 2025</span></summary>
+<div class="panel"><ul class="points">
+<li>Taught 67 undergraduates econometric modeling, regression analysis, and interpretation in R and Excel.</li>
+<li>Held weekly one-on-one consultations. 85% of students reported being satisfied.</li>
+</ul></div>
+</details>
+<details>
+<summary><h4>Statistical Agent</h4><span class="place">Pojok Statistik, BPS-Statistics Indonesia</span><span class="when">May to Oct 2025</span></summary>
+<div class="panel"><ul class="points">
+<li>Ran normality tests, Pearson and Spearman correlations, and Canonical Correspondence Analysis in SPSS on data covering more than 56 insect species.</li>
+<li>Designed the infographic <span lang="id">&ldquo;Makan Bersisa, Bumi Menderita&rdquo;</span> about household food waste.</li>
+<li>Co-authored a journal article that used multiple linear regression on per capita expenditure in West Java, 2024.</li>
+</ul></div>
+</details>
+<details>
+<summary><h4>Data Visualization</h4><span class="place">Dr. Hasan Sadikin General Hospital (RSHS)</span><span class="when">Jun 2024 to Jan 2026</span></summary>
+<div class="panel"><ul class="points">
 <li>Turned survey reports from more than 500 respondents into an 80-page infographic booklet for hospital management.</li>
 <li>Redesigned more than 15 analytical charts into clearer formats.</li>
 <li>Reports scored 80% to 85% stakeholder satisfaction across several survey batches.</li>
 </ul>
-</div>
-</article>
-<article class="feature-role">
-<div class="media unveil "><img src="assets/statsday-board.webp" alt="Design board with dozens of Statistics Day 2025 assets in violet and blue" width="1280" height="593" loading="lazy"></div>
-<div class="role-text reveal">
-<h3>Head of Design and Documentation</h3>
-<p class="org">Statistics Day 2025</p>
-<p class="when">Jan to Dec 2025</p>
-<ul class="points">
-<li>Led a team of eight on the visual direction and digital campaign of a national academic event.</li>
-<li>Oversaw more than 160 visual assets, which reached 2.6 million impressions.</li>
-</ul>
-</div>
-</article>
-<h3 class="sub"><b>More</b> roles</h3>
-<div class="rows">
-<details>
-<summary><h4>Director of Graphic Design</h4><span class="place">Jatinangor Research Center</span><span class="when">Feb 2026 to present</span></summary>
-<ul class="points">
-<li>Lead a creative team of six that produces research documentation and promotional material.</li>
-<li>Keep the work consistent with the center&rsquo;s branding.</li>
-</ul>
-</details>
-<details>
-<summary><h4>Data Scientist Cohort</h4><span class="place">Coding Camp 2026, powered by DBS Foundation</span><span class="when">Feb to Jul 2026</span></summary>
-<ul class="points">
-<li>Joined a selective national program of more than 900 hours covering Python, SQL, and machine learning.</li>
-<li>Built projects in predictive modeling and dataset analysis.</li>
-</ul>
-</details>
-<details>
-<summary><h4>Econometrics Laboratory Assistant</h4><span class="place">Department of Statistics, Unpad</span><span class="when">Aug to Dec 2025</span></summary>
-<ul class="points">
-<li>Taught 67 undergraduates econometric modeling, regression analysis, and interpretation in R and Excel.</li>
-<li>Held weekly one-on-one consultations. 85% of students reported being satisfied.</li>
-</ul>
-</details>
-<details>
-<summary><h4>Statistical Agent</h4><span class="place">Pojok Statistik, BPS-Statistics Indonesia</span><span class="when">May to Oct 2025</span></summary>
-<ul class="points">
-<li>Ran normality tests, correlations, and Canonical Correspondence Analysis in SPSS on data covering more than 56 insect species.</li>
-<li>Designed the infographic <span lang="id">&ldquo;Makan Bersisa, Bumi Menderita&rdquo;</span> about household food waste.</li>
-<li>Co-authored a journal article using multiple linear regression on per capita expenditure in West Java, 2024.</li>
-</ul>
+<div class="shot"><img src="assets/rshs-public.webp" alt="Cover of the RSHS public satisfaction survey report" width="640" height="640" loading="lazy"><img src="assets/rshs-staff.webp" alt="Cover of the RSHS staff satisfaction survey report" width="640" height="640" loading="lazy"></div></div>
 </details>
 <details>
 <summary><h4>UI/UX Web Designer</h4><span class="place">Department of Statistics, Unpad</span><span class="when">Oct to Dec 2024</span></summary>
-<ul class="points">
+<div class="panel"><ul class="points">
 <li>Redesigned the department website, including its information hierarchy.</li>
-<li>Made more than 15 wireframes and prototypes, then delivered a design system. Stakeholder satisfaction was an estimated 95%.</li>
+<li>Made more than 15 wireframes and interactive prototypes, then delivered a design system.</li>
+<li>Stakeholder satisfaction was an estimated 95%.</li>
 </ul>
-</details>
-<details>
-<summary><h4>Media Information</h4><span class="place">BEM Kema Unpad</span><span class="when">Mar 2024 to Jul 2025</span></summary>
-<ul class="points">
-<li>Photographed and filmed more than 10 official events.</li>
-<li>Produced the organization&rsquo;s company profile.</li>
-</ul>
+<div class="shot"><img src="assets/statistics-website.webp" alt="Home page design for the Department of Statistics website" width="640" height="640" loading="lazy"></div></div>
 </details>
 <details>
 <summary><h4>Founder and Digital Marketer</h4><span class="place">Nabiel Store</span><span class="when">Aug 2018 to Dec 2025</span></summary>
-<ul class="points">
+<div class="panel"><ul class="points">
 <li>Founded and ran an online top-up store. It processed more than 2,500 transactions and turned over IDR 100 million in its first three years.</li>
 <li>Earned a 5.0 rating on Itemku with more than 390 five-star reviews, and 4.9 on Shopee with more than 2,200 reviews.</li>
 <li>Converted more than 1,000 leads and handled customer service and marketing.</li>
-</ul>
+</ul></div>
+</details>
+</div>
+<h3 class="sub"><b>Leadership</b> and programs</h3>
+<div class="rows">
+<details>
+<summary><h4>Director of Graphic Design</h4><span class="place">Jatinangor Research Center</span><span class="when">Feb 2026 to present</span></summary>
+<div class="panel"><ul class="points">
+<li>Lead a creative team of six that produces research documentation and promotional material.</li>
+<li>Keep the work consistent with the center&rsquo;s branding.</li>
+</ul></div>
+</details>
+<details>
+<summary><h4>Data Scientist Cohort</h4><span class="place">Coding Camp 2026, DBS Foundation</span><span class="when">Feb to Jul 2026</span></summary>
+<div class="panel"><ul class="points">
+<li>Joined a selective national program of more than 900 hours covering Python, SQL, and machine learning.</li>
+<li>Built projects in predictive modeling and dataset analysis.</li>
+</ul></div>
+</details>
+<details>
+<summary><h4>Head of Design and Documentation</h4><span class="place">Statistics Day 2025</span><span class="when">Jan to Dec 2025</span></summary>
+<div class="panel"><ul class="points">
+<li>Led a team of eight on the visual direction and digital campaign of a national academic event.</li>
+<li>Oversaw more than 160 visual assets, which reached 2.6 million impressions.</li>
+</ul></div>
+</details>
+<details>
+<summary><h4>Media Information</h4><span class="place">BEM Kema Unpad</span><span class="when">Mar 2024 to Jul 2025</span></summary>
+<div class="panel"><ul class="points">
+<li>Photographed and filmed more than 10 official events.</li>
+<li>Produced the organization&rsquo;s company profile.</li>
+</ul></div>
 </details>
 </div>
 </section>
@@ -167,14 +165,15 @@
 <section class="block" id="projects">
 <h2 class="title" aria-label="Projects"><span><b>Pro</b>jects</span></h2>
 <div class="cards">
-<article class="card">
-<div>
+<article class="card lead reveal">
+<div class="card-text">
 <h3>Bima City may see the longest dry spell in West Nusa Tenggara</h3>
-<p>My undergraduate thesis forecasts the longest run of days without rain, month by month, for the ten regencies and cities of this Indonesian province. It uses satellite rainfall from 1981 to October 2026. The forecast peaks at 28.9 days in August 2027.</p>
-<p>On test data from 2023 to 2026 the model scored an RSR of 0.543, rated good. Particle swarm tuning did not beat grid or random search by a significant margin, and very dry months tend to be underestimated.</p>
-<p class="with">Python, XGBoost, particle swarm optimization, SHAP, CHIRPS v3</p>
+<p>My undergraduate thesis forecasts the longest run of days without rain, month by month, for the ten regencies and cities of this Indonesian province. The forecast peaks at 28.9 days in August 2027.</p>
+<p>The model scored an RSR of 0.543 on 2023 to 2026 test data, rated good. Particle swarm tuning did not beat grid or random search by a significant margin, and very dry months tend to be underestimated.</p>
+<p class="with">Python, XGBoost, particle swarm optimization, SHAP, CHIRPS v3 rainfall from 1981</p>
+
 </div>
-<figure class="card-visual"><table class="heat dry">
+<figure><table class="heat dry">
 <thead><tr><th scope="col"><span class="sr-only">Regency or city</span></th><th scope="col"><abbr title="November">N</abbr></th><th scope="col"><abbr title="December">D</abbr></th><th scope="col"><abbr title="January">J</abbr></th><th scope="col"><abbr title="February">F</abbr></th><th scope="col"><abbr title="March">M</abbr></th><th scope="col"><abbr title="April">A</abbr></th><th scope="col"><abbr title="May">M</abbr></th><th scope="col"><abbr title="June">J</abbr></th><th scope="col"><abbr title="July">J</abbr></th><th scope="col"><abbr title="August">A</abbr></th><th scope="col"><abbr title="September">S</abbr></th><th scope="col"><abbr title="October">O</abbr></th></tr></thead>
 <tbody>
 <tr><th scope="row">Bima City</th><td class="l2">8</td><td class="l1">4</td><td class="l1">3</td><td class="l1">2</td><td class="l1">5</td><td class="l3">10</td><td class="l3">12</td><td class="l4">18</td><td class="l5">29</td><td class="top">29</td><td class="l5">21</td><td class="l2">10</td></tr>
@@ -190,23 +189,14 @@
 </tbody>
 </table><figcaption>Forecast days in the longest dry spell each month, November 2026 to October 2027, rounded. Teal marks the peak.</figcaption></figure>
 </article>
-<article class="card">
-<div>
-<h3>Pneumonia in Jakarta rose sharply after the pandemic</h3>
-<p>I mapped yearly incidence by district and used panel regression to test whether population density explains it. North Jakarta had the highest average incidence.</p>
-<p class="with">R, Shiny, spatial analysis</p>
-<div class="links"><a href="https://rpubs.com/nabielherdiana/pneumonia-dki-jakarta" target="_blank" rel="noopener">Read the pneumonia report</a></div>
-</div>
-<figure class="card-visual"><img src="assets/pneumonia-jakarta.webp" alt="Eight maps of Jakarta from 2017 to 2024. Incidence is mostly below 10 per 100,000 until 2021, then rises, with the north reaching 30 to 40 in 2024." width="2000" height="1000" loading="lazy"><figcaption>Cases per 100,000 people, 2017 to 2024. Labels in Indonesian.</figcaption></figure>
-</article>
-<article class="card">
-<div>
+<article class="card half reveal">
+<div class="card-text">
 <h3>Online orders peaked in November 2017</h3>
 <p>Orders climbed through 2017, then held between 6,099 and 7,069 a month in 2018. The dashboard also groups customers by recency, frequency, and spending.</p>
-<p class="with">Python, Pandas, Streamlit</p>
+<p class="with">Python, Pandas, Streamlit, RFM segmentation</p>
 <div class="links"><a href="https://e-commerce-sales-customer.streamlit.app/" target="_blank" rel="noopener">Use the sales dashboard</a> <a href="https://github.com/nabielherdiana/E-commerce-Sales-Customer" target="_blank" rel="noopener">Sales dashboard code</a></div>
 </div>
-<figure class="card-visual"><ol class="bars" aria-label="Orders per month">
+<figure><ol class="bars" aria-label="Orders per month">
                             <li style="--i:0;--n:750" data-label="Jan: 750"><span class="sr-only">January 2017: 750</span></li>
                             <li style="--i:1;--n:1653" data-label="Feb: 1,653"><span class="sr-only">February 2017: 1,653</span></li>
                             <li style="--i:2;--n:2546" data-label="Mar: 2,546"><span class="sr-only">March 2017: 2,546</span></li>
@@ -229,14 +219,14 @@
                             <li style="--i:19;--n:6351" data-label="Aug: 6,351"><span class="sr-only">August 2018: 6,351</span></li>
                         </ol><div class="axis" aria-hidden="true"><span>2017</span><span>2018</span></div><figcaption>Orders per month, January 2017 to August 2018.</figcaption></figure>
 </article>
-<article class="card">
-<div>
+<article class="card half reveal">
+<div class="card-text">
 <h3>Beijing air is worst in winter</h3>
-<p>At the Aotizhongxin station, fine particles averaged 111 &micro;g/m&sup3; in December and 56 in August.</p>
+<p>At the Aotizhongxin station, fine particles averaged 111 &micro;g/m&sup3; in December and 56 in August. I also compared temperature with ozone.</p>
 <p class="with">Python, Pandas, Seaborn, Streamlit</p>
 <div class="links"><a href="https://github.com/nabielherdiana/proyek-analisis-data-air-quality" target="_blank" rel="noopener">Air quality notebook and code</a></div>
 </div>
-<figure class="card-visual"><table class="heat">
+<figure><table class="heat">
                             <caption class="sr-only">Mean PM2.5 by month and year</caption>
                             <thead>
                                 <tr>
@@ -262,85 +252,86 @@
                                 <tr><th scope="row">2016</th><td class="l2">68</td><td class="l1">45</td><td class="l4">102</td><td class="l2">67</td><td class="l1">53</td><td class="l1">58</td><td class="l2">72</td><td class="l1">46</td><td class="l1">56</td><td class="l3">85</td><td class="l4">100</td><td class="l5">132</td></tr>
                                 <tr><th scope="row">2017</th><td class="l4">116</td><td class="l2">71</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
                             </tbody>
-                        </table><figcaption>Mean PM2.5 per month in &micro;g/m&sup3;. Lighter means more pollution. Teal marks the highest month.</figcaption></figure>
+                        </table><figcaption>Mean PM2.5 per month in &micro;g/m&sup3;. Teal marks the highest month.</figcaption></figure>
 </article>
-<article class="card">
-<div>
+<article class="card wide reveal">
+<div class="card-text">
+<h3>Pneumonia in Jakarta rose sharply after the pandemic</h3>
+<p>I mapped yearly incidence by district and used panel regression to test whether population density explains it. North Jakarta had the highest average incidence.</p>
+<p class="with">R, Shiny, spatial analysis</p>
+<div class="links"><a href="https://rpubs.com/nabielherdiana/pneumonia-dki-jakarta" target="_blank" rel="noopener">Read the pneumonia report</a></div>
+</div>
+<figure><img src="assets/pneumonia-jakarta.webp" alt="Eight maps of Jakarta from 2017 to 2024. Incidence is mostly below 10 per 100,000 until 2021, then rises, with the north reaching 30 to 40 in 2024." width="2000" height="1000" loading="lazy"><figcaption>Cases per 100,000 people, 2017 to 2024. Labels in Indonesian.</figcaption></figure>
+</article>
+<article class="card half pic reveal">
+<div class="card-text">
 <h3>HIV prevalence across West Java</h3>
 <p>A group project. We joined case and population data with district boundaries, then built a dashboard for 2019 to 2023.</p>
 <p class="with">R Shiny, Leaflet, epidemiology</p>
 <div class="links"><a href="https://rpubs.com/frhn_alkrm/1366700" target="_blank" rel="noopener">Read the HIV report</a></div>
 </div>
-<figure class="card-visual"><img src="assets/hiv-west-java.webp" alt="Map of West Java districts shaded by HIV prevalence. Most southern districts fall below 10 per 100,000. Several cities are higher." width="1200" height="831" loading="lazy"><figcaption>Cases per 100,000 people by district.</figcaption></figure>
+<figure><img src="assets/hiv-west-java.webp" alt="Map of West Java districts shaded by HIV prevalence. Most southern districts fall below 10 per 100,000. Several cities are higher." width="1200" height="831" loading="lazy"><figcaption>Cases per 100,000 people by district.</figcaption></figure>
 </article>
-<article class="card">
-<div>
+<article class="card half pic reveal">
+<div class="card-text">
 <h3>Telling 20 cat breeds apart</h3>
 <p>A team of four trained this image classifier. On 1,080 test photos it named the right breed 75% of the time, and had it in its top three 94% of the time.</p>
 <p class="with">PyTorch, EfficientNetV2-S, Streamlit</p>
 <div class="links"><a href="https://cat-breed-detector.streamlit.app/" target="_blank" rel="noopener">Try the cat classifier</a> <a href="https://github.com/nabielherdiana/Cat-Breed-Detector-using-EfficientNetV2-S" target="_blank" rel="noopener">Classifier code</a></div>
 </div>
-<figure class="card-visual"><img src="assets/cat-predictions.webp" alt="Grid of 20 cat photos with the true breed and the predicted breed." width="1490" height="1189" loading="lazy"><figcaption>One sample per breed, mistakes included. Maine Coon and Norwegian Forest are confused most often.</figcaption></figure>
+<figure><img src="assets/cat-predictions.webp" alt="Grid of 20 cat photos with the true breed and the predicted breed." width="1490" height="1189" loading="lazy"><figcaption>One sample per breed, mistakes included.</figcaption></figure>
 </article>
 </div>
-<h3 class="sub"><b>Also</b> built</h3>
+<h3 class="sub"><b>Other</b> work</h3>
 <ul class="also">
-<li><a href="https://colab.research.google.com/drive/1J9e3tmubdqMZwsveWJTmrbsewBr4FrWY?usp=sharing" target="_blank" rel="noopener">SDG child mortality</a><span>Grouping countries by child mortality and immunization</span><span>PCA, K-Means, SVM</span></li>
-<li><a href="https://aicontenttracker.netlify.app" target="_blank" rel="noopener">Content Tracker</a><span>Planning board for content, with table and kanban views</span><span>Next.js, TypeScript, Supabase</span></li>
-<li><a href="https://mychat.nabielherdiana.my.id" target="_blank" rel="noopener">MyChat</a><span>Summarizes chat exports without uploading them</span><span>JavaScript, Chart.js</span></li>
-<li><a href="https://bit.ly/DatabaseNabiel" target="_blank" rel="noopener">Database website</a><span>Records system designed from ERD to third normal form</span><span>PHP, MySQL</span></li>
-<li><a href="https://github.com/nabielherdiana/RAM-Cleaner" target="_blank" rel="noopener">RAM Cleaner</a><span>Small Windows utility that frees idle memory</span><span>C++</span></li>
+<li><strong><a href="https://colab.research.google.com/drive/1J9e3tmubdqMZwsveWJTmrbsewBr4FrWY?usp=sharing" target="_blank" rel="noopener">SDG child mortality</a></strong><span>Grouping countries by child mortality and immunization</span><span>PCA, K-Means, SVM</span></li>
+<li><strong><a href="https://aicontenttracker.netlify.app" target="_blank" rel="noopener">Content Tracker</a></strong><span>Planning board for content, with table and kanban views</span><span>Next.js, TypeScript, Supabase</span></li>
+<li><strong><a href="https://mychat.nabielherdiana.my.id" target="_blank" rel="noopener">MyChat</a></strong><span>Summarizes chat exports without uploading them</span><span>JavaScript, Chart.js</span></li>
+<li><strong>Teman Nangor</strong><span>Campus information and services for students in Jatinangor</span><span>Web app</span></li>
+<li><strong><a href="https://bit.ly/DatabaseNabiel" target="_blank" rel="noopener">Database website</a></strong><span>Records system designed from ERD to third normal form</span><span>PHP, MySQL</span></li>
+<li><strong><a href="https://github.com/nabielherdiana/RAM-Cleaner" target="_blank" rel="noopener">RAM Cleaner</a></strong><span>Small Windows utility that frees idle memory</span><span>C++</span></li>
 </ul>
-</section>
-
-<section class="block" id="design">
-<div class="gallery">
-<div class="gallery-pin">
-<h2 class="title" aria-label="Design"><span><b>De</b>sign</span></h2>
-<div class="gallery-window" role="region" aria-label="Design, photography, and music" tabindex="0">
-<ul class="strip">
-<li><img src="assets/statistics-website.webp" alt="Home page design for the Department of Statistics website" width="1200" height="1350" loading="lazy"><p>Department of Statistics website<span>UI/UX design, Figma</span></p></li>
-<li><div class="duo"><img src="assets/teman-nangor-poster.webp" alt="Orange infographic poster explaining the Teman Nangor app" width="1000" height="1415" loading="lazy"><img src="assets/teman-nangor-app.webp" alt="Two Teman Nangor app screens" width="1000" height="992" loading="lazy"></div><p>Teman Nangor, an app for students in Jatinangor<span>Favorite Work Award, infographic poster competition, PAKUAN 2025</span></p></li>
-<li><div class="duo"><img src="assets/feed-b.webp" alt="Instagram grid for Statistics Day in violet with chrome lettering" width="900" height="1642" loading="lazy"><img src="assets/feed-a.webp" alt="Instagram grid for the Statistics Day store" width="900" height="1642" loading="lazy"></div><p>Statistics Day 2025 feeds<span>Social media design</span></p></li>
-<li><img src="assets/photo-stage-gold.webp" alt="Musician on stage in gold light" width="1280" height="853" loading="lazy"><p>Concert<span>Photography</span></p></li>
-<li><img src="assets/photo-graduation.webp" alt="Students in green jackets reaching hands toward each other" width="1280" height="853" loading="lazy"><p>Campus event<span>Photography</span></p></li>
-<li><img src="assets/photo-stage-blue.webp" alt="Singer raising a hand under blue stage lights" width="1280" height="853" loading="lazy"><p>Concert<span>Photography</span></p></li>
-<li><img src="assets/cover-e.webp" alt="Cover art for The Art of Life, a painted blue landscape" width="600" height="600" loading="lazy"><p><a href="https://tunelink.to/theartoflife" target="_blank" rel="noopener">The Art of Life</a><span>Album and cover art</span></p></li>
-<li><img src="assets/cover-f.webp" alt="Cover art for Kejar Mimpi, silhouettes in blue light" width="600" height="600" loading="lazy"><p><a href="https://tunelink.to/KejarMimpi" target="_blank" rel="noopener">Kejar Mimpi</a><span>Statistics Day 2025 soundtrack</span></p></li>
-</ul>
-</div>
-</div>
-</div>
 </section>
 
 <section class="block" id="skills">
 <h2 class="title" aria-label="Skills"><span><b>Sk</b>ills</span></h2>
 <ul class="also">
-<li><strong>Statistics</strong><span>Python, R, SPSS, SQL, Excel</span><span>BMKG, Pojok Statistik, teaching</span></li>
-<li><strong>Maps and climate</strong><span>Google Earth Engine, Leaflet</span><span>Rainfall and disease maps</span></li>
-<li><strong>Dashboards</strong><span>Streamlit, R Shiny, Power BI, Data Studio, Excel</span><span>Astra, sales, public health</span></li>
-<li><strong>Machine learning</strong><span>XGBoost, PyTorch, clustering, classification</span><span>Thesis, cat breeds, child mortality</span></li>
-<li><strong>Design and video</strong><span>Figma, Canva, CapCut, OBS Studio</span><span>RSHS, Statistics Day</span></li>
-<li><strong>Web and software</strong><span>HTML, CSS, JavaScript, TypeScript, PHP, MySQL, C++, Git</span><span>MyChat, Content Tracker</span></li>
+<li><strong>Statistical analysis</strong><span>Python, R, SPSS, SQL, Excel</span><span>BMKG, Pojok Statistik, teaching econometrics</span></li>
+<li><strong>Maps and climate data</strong><span>Google Earth Engine, Leaflet</span><span>Rainfall projections, disease maps</span></li>
+<li><strong>Dashboards</strong><span>Streamlit, R Shiny, Power BI, Data Studio, Excel</span><span>CSR monitoring at Astra, sales and health dashboards</span></li>
+<li><strong>Machine learning</strong><span>XGBoost, PyTorch, clustering, classification</span><span>Thesis, cat breed classifier, child mortality study</span></li>
+<li><strong>Design and video</strong><span>Figma, Canva, CapCut, OBS Studio</span><span>RSHS booklet, department website, event campaigns</span></li>
+<li><strong>Web and software</strong><span>HTML, CSS, JavaScript, TypeScript, PHP, MySQL, C++, Git</span><span>MyChat, Content Tracker, this site</span></li>
 </ul>
 </section>
 
 <section class="block" id="papers">
-<svg class="zigzag" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M1460 120 1090 60 1180 330 860 250 1000 560 1460 430"/><path pathLength="1" d="M-20 700 260 560 210 820 620 730 560 920"/></svg>
+<svg class="zigzag" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M1460 90 1090 50 1180 270 860 200 1000 450 1460 340"/><path pathLength="1" d="M-20 560 260 450 210 660 620 580 560 720"/></svg>
 <h2 class="title" aria-label="Papers"><span><b>Pap</b>ers</span></h2>
+<div class="split">
+<div>
 <ul class="papers">
-<li class="reveal">
+<li>
 <h3 lang="id">Penerapan Regresi Logistik Multinomial pada Pemodelan Pemilihan Layanan Kesehatan Berdasarkan Faktor Sosioekonomi dan Demografi di Indonesia</h3>
 <p>Alfallah Herdiana, N., Abdurrahman, R., Ferdian Syahputra, Y., Gusti Bagus Harya Putra, I., &amp; Arisanti, R. (2026). BIAStatistics Journal of Statistics Theory and Application, 20(1), 22&ndash;41.</p>
 </li>
-<li class="reveal">
+<li>
 <h3 lang="id"><a href="https://lebesgue.lppmbinabangsa.id/index.php/home/article/view/1031" target="_blank" rel="noopener">Metode Statistik Nonparametrik dalam Menganalisis Dampak COVID-19 terhadap Tingkat Kemiskinan di Indonesia</a></h3>
 <p>Syahputra, Y. F., Herdiana, N. A., Alkarimi, F., &amp; Faidah, D. Y. (2025). Jurnal Lebesgue, 6(2), 791&ndash;803.</p>
 </li>
 </ul>
-<h3 class="sub"><b>24</b> certificates</h3>
-<div class="rows">
-                <details>
+<h3 class="sub"><b>I also</b> make music</h3>
+<ul class="music">
+<li><a href="https://tunelink.to/KejarMimpi" target="_blank" rel="noopener">Kejar Mimpi</a><span>Official soundtrack for Statistics Day 2025</span></li>
+<li><a href="https://tunelink.to/theartoflife" target="_blank" rel="noopener">The Art of Life</a><span>Album</span></li>
+<li><a href="https://soundcloud.com/be-himasta-unpad-453037149" target="_blank" rel="noopener">Mars Himasta and Hymne Statistika</a><span>New arrangements of the department anthems</span></li>
+</ul>
+</div>
+<div>
+<h3 class="sub"><b>Certificates</b> and award</h3>
+<p class="award">Favorite Work Award, Poster Infographic Competition, PAKUAN 2025.</p>
+<div class="rows certs">
+<details>
                     <summary><strong>Dicoding Indonesia</strong><span class="place">12 certificates</span><span class="when">2025 to 2026</span></summary>
                     <ul class="points">
                         <li>Learning Data Processing Fundamentals, 2026</li>
@@ -384,17 +375,18 @@
                         <li>AWS Certifications (Amazon Web Services), 2023</li>
                     </ul>
                 </details>
-            </div>
+</div>
+</div>
+</div>
 </section>
 
 <section class="contact" id="contact">
-<svg class="zigzag" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-20 330 280 130 812 236 832 126 1460 232"/><path pathLength="1" d="M-20 470 940 628 1460 560"/><path pathLength="1" d="M-20 610 300 790 760 690 730 860 1460 700"/><path pathLength="1" d="M160 -20 40 210 520 90 600 -20"/></svg>
-<h2 class="title" aria-label="Contact"><span><b>Con</b>tact</span></h2>
+<svg class="zigzag" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M-20 260 280 100 812 190 832 90 1460 190"/><path pathLength="1" d="M-20 380 940 500 1460 440"/><path pathLength="1" d="M-20 520 300 640 760 560 730 690 1460 580"/></svg>
+<h2 class="title" aria-label="Hiring for a data role?"><span><b>Hiring</b> for a data role?</span></h2>
 <div class="contact-body">
 <a class="email" href="mailto:nabielah41@gmail.com">nabielah41@gmail.com</a>
 <div class="contact-actions">
 <button class="label" type="button" id="copy-email" data-email="nabielah41@gmail.com">Copy address</button>
-<a class="label" href="assets/CV-Nabiel-Alfallah-Herdiana.pdf" download>Download CV</a>
 <a href="https://www.linkedin.com/in/nabielherdiana/" target="_blank" rel="noopener">LinkedIn</a>
 <a href="https://github.com/nabielherdiana" target="_blank" rel="noopener">GitHub</a>
 <a href="https://wa.me/6282129644120" target="_blank" rel="noopener">WhatsApp</a>
@@ -402,9 +394,9 @@
 <span id="copy-status" role="status"></span>
 </div>
 </div>
-<footer>&copy; 2026 Nabiel Alfallah Herdiana</footer>
 </section>
 </main>
+<footer>&copy; 2026 Nabiel Alfallah Herdiana</footer>
 
 <script src="script.js" defer></script>
 </body>
