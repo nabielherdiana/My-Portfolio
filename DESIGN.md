@@ -6,7 +6,7 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Decisions and reasons
 
-- **Large pictures, foldable sections.** Work with pictures opens large. Each role, project, and section can be minimized, so a recruiter in a hurry gets a plain list.
+- **Large pictures, foldable sections.** Work with pictures opens large. Each role, project, and section can be minimized, so a recruiter in a hurry gets a plain list. The section button is an icon: two chevrons point inward to minimize and outward to open. Its label is in the tooltip and for screen readers.
 - **Dark, one theme.** The deck is charcoal.
 - **Portrait on a light panel.** The owner's black blazer disappears on charcoal.
 - **Type, Poppins.** The deck's typeface. Headings start in bold italic and finish in regular. The name is all medium (500), with only "Nabiel" in italic.
@@ -18,12 +18,13 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Motion and its purpose
 
-- Opening screen, once per visit: covers loading. Its two rules grow with real progress, and any input skips it.
+- Opening screen, once per visit: loads the fonts and every picture first, so the page is complete when it opens. The percentage and the two rules follow real progress. After four seconds a button can open the page early, and after fifteen it opens by itself.
 - Image placeholders: show where a picture will appear.
-- Letters of the name and headings enter in order: marks the start of the page and of each section.
+- The name and the opening line are typed, with code symbols flickering before each letter settles: a nod to working in code. It runs once and ends in under three seconds, plus a short cursor blink.
+- Letters of headings enter in order: marks the start of each section.
 - Portrait tilts with the pointer: gives the first screen depth.
 - Tools band moves only while scrolling: shows the toolset in one glance.
-- Long zigzag draws through Experience: leads the eye down the roles.
+- Background zigzags draw themselves in every section, sway while scrolling, move away from the pointer, and carry short bright runs: give the page energy and lead the eye down. They fade to rest about two seconds after the last input, so nothing loops.
 - Pictures unveil and drift in their frames: ties each one to its role.
 - Project cards stack: keeps one project in focus.
 - Gallery moves sideways: shows many pieces in one screen.
