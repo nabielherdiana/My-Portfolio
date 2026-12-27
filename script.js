@@ -160,17 +160,42 @@ if (root.classList.contains('intro-on')) {
         progress.textContent = `${Math.round(share * 100)}%`;
         progress.setAttribute('aria-valuenow', Math.round(share * 100));
     }));
+    // The big name shrinks into the site name in the header, one word at a time.
+    const fly = () => {
+        root.classList.add('flying');
+        const home = document.querySelector('.home').childNodes;
+        intro.querySelectorAll('p > *').forEach((word, i) => {
+            const range = document.createRange();
+            range.selectNodeContents(home[i]);
+            if (home[i].nodeType === Node.TEXT_NODE) range.setEnd(home[i], home[i].data.trimEnd().length);
+            const from = word.getBoundingClientRect();
+            const to = range.getBoundingClientRect();
+            const x = to.left + to.width / 2 - from.left - from.width / 2;
+            const y = to.top + to.height / 2 - from.top - from.height / 2;
+            word.animate(
+                [{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${to.width / from.width})` }],
+                { duration: 1000, delay: i * 70, easing: 'cubic-bezier(0.7, 0, 0.15, 1)', fill: 'forwards' },
+            );
+        });
+    };
+    const open = () => {
+        fly();
+        intro.classList.add('done');
+        setTimeout(() => root.classList.add('intro-play'), 450);
+        setTimeout(() => type(nameLetters, 75, 340, firstRun), 800);
+        setTimeout(() => root.classList.remove('intro-on', 'intro-play', 'flying'), 1220);
+    };
     let closed = false;
     const close = () => {
         if (closed) return;
         closed = true;
-        intro.classList.add('done');
         root.classList.remove('loading-page');
         rest.forEach((el) => { el.inert = false; });
-        try { sessionStorage.setItem('intro', 'seen'); } catch {}
-        setTimeout(() => root.classList.add('intro-play'), 200);
-        setTimeout(() => type(nameLetters, 75, 340, firstRun), 450);
-        setTimeout(() => root.classList.remove('intro-on', 'intro-play'), 720);
+        // Pictures and fonts are in place now, so a link to a section lands on the right spot.
+        const target = location.hash && document.getElementById(location.hash.slice(1));
+        if (target && performance.getEntriesByType('navigation')[0]?.type === 'navigate') target.scrollIntoView({ behavior: 'instant' });
+        // The page settles behind the screen first, so the transition starts without a stutter.
+        setTimeout(open, 120);
     };
     skip.addEventListener('click', close);
     setTimeout(() => { skip.hidden = false; }, 4000);

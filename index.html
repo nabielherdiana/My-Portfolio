@@ -19,15 +19,14 @@
 (() => {
     const root = document.documentElement;
     root.classList.add('js');
-    let seen = false;
-    try { seen = sessionStorage.getItem('intro') === 'seen'; } catch {}
-    if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro-on');
 })();
 </script>
 </head>
 
 <body>
 <div class="intro">
+<div class="curtain" aria-hidden="true"><i class="light upper"></i><i class="light lower"></i><i class="upper"></i><i class="lower"></i></div>
 <svg class="zigzag" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><path pathLength="1" d="M-20 330 280 130 812 236 832 126 1460 232"/><path pathLength="1" d="M-20 610 300 790 760 690 730 860 1460 700"/></svg>
 <p aria-hidden="true"><span>Nabiel&rsquo;s</span> <b>Portfolio</b></p>
 <div class="progress" role="progressbar" aria-label="Loading the portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</div>

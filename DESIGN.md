@@ -18,7 +18,8 @@ Dial: ENERGY 3 / RHYTHM 3 / MOTION 3
 
 ## Motion and its purpose
 
-- Opening screen, once per visit: loads the fonts and every picture first, so the page is complete when it opens. The percentage and the two rules follow real progress. After four seconds a button can open the page early, and after fifteen it opens by itself.
+- Opening screen, on every page load: loads the fonts and every picture first, so the page is complete when it opens. The percentage and the two rules follow real progress. After four seconds a button can open the page early, and after fifteen it opens by itself.
+- From opening screen to page: the screen tears along the zigzag motif with a light edge, and the large name shrinks into the site name in the header. It shows that the name on the loading screen and the one in the header are the same thing. It takes 1.2 seconds and runs once.
 - Image placeholders: show where a picture will appear.
 - The name and the opening line are typed, with code symbols flickering before each letter settles: a nod to working in code. It runs once and ends in under three seconds, plus a short cursor blink.
 - Letters of headings enter in order: marks the start of each section.
