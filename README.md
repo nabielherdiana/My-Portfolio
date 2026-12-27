@@ -1,6 +1,6 @@
 # Portfolio of Nabiel Alfallah Herdiana
 
-Source for [nabielherdiana.my.id](https://nabielherdiana.my.id). Plain HTML, CSS, and JavaScript with no build step.
+Source for [nabielherdiana.vercel.app](https://nabielherdiana.vercel.app). Plain HTML, CSS, and JavaScript with no build step.
 
 - `index.html`: all page content
 - `styles.css`: layout and entrance motion
